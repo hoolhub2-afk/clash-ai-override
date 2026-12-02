@@ -11,7 +11,7 @@
         "enable": false
       },
       "exclude-type": "direct|reject|dns|compatible",
-      "exclude-filter": "^(🌐 主代理|🏠住宅出口-勿选|Docker-JP-SG-CA-KR|DIRECT|REJECT|REJECT-DROP|PASS|GLOBAL|COMPATIBLE)$",
+      "exclude-filter": "^(🌐 主代理|🏠住宅出口-勿选|Docker-JP-SG-CA-KR|DIRECT|REJECT|REJECT-DROP|PASS|GLOBAL|COMPATIBLE|👤 账号1|👤 账号2|👤 账号3|👤 账号4|👤 账号5)$",
       "override": {
         "ip-version": "ipv4-prefer"
       }
@@ -45,6 +45,41 @@
       "port": 7895,
       "udp": true,
       "listen": "127.0.0.1"
+    },
+    {
+      "name": "acc1",
+      "type": "mixed",
+      "listen": "127.0.0.1",
+      "port": 17891,
+      "udp": true
+    },
+    {
+      "name": "acc2",
+      "type": "mixed",
+      "listen": "127.0.0.1",
+      "port": 17892,
+      "udp": true
+    },
+    {
+      "name": "acc3",
+      "type": "mixed",
+      "listen": "127.0.0.1",
+      "port": 17893,
+      "udp": true
+    },
+    {
+      "name": "acc4",
+      "type": "mixed",
+      "listen": "127.0.0.1",
+      "port": 17894,
+      "udp": true
+    },
+    {
+      "name": "acc5",
+      "type": "mixed",
+      "listen": "127.0.0.1",
+      "port": 17895,
+      "udp": true
     }
   ],
   "tun": {
@@ -81,6 +116,70 @@
         "🌐 主代理"
       ],
       "empty-fallback": "REJECT"
+    },
+    {
+      "name": "👤 账号1",
+      "type": "select",
+      "empty-fallback": "REJECT",
+      "proxies": [
+        "👤 账号2",
+        "🌐 主代理"
+      ],
+      "use": [
+        "sub1"
+      ],
+      "exclude-filter": "(?i)((Hong\\s*Kong|HongKong|香港|🇭🇰|(?:^|[^a-zA-Z])(HK|HKG|HKT|HKBN|PCCW)(?:$|[^a-zA-Z])|(?:^|[^a-zA-Z0-9])CN(?:$|[^a-zA-Z0-9])|深港|沪港|京港|广港|珠港|港台|深台|沪台|京台|广台|Macao|Macau|澳门|🇲🇴|大陆|回国|内地|(?:中国|China)(?:$|[\\s\\-_\\/|]*(?:大陆|内地|移动|联通|电信|BGP|专线|直连|节点|\\d+))|北京|上海|广州|深圳|杭州|东莞|佛山|珠海|厦门|福州|南京|苏州|成都|重庆|武汉|长沙|郑州|西安|天津|青岛|大连|沈阳|哈尔滨|昆明|南宁|海口|三亚|乌鲁木齐|拉萨|银川|兰州|西宁|呼和浩特|太原|石家庄|济南|合肥|南昌|贵阳|长春)|(住宅出口|到期|过期|剩余|流量|官网|套餐|群|失联|重置|网址|故障|维护|expire|traffic|reset|remaining|days?\\s*left|\\d+(\\.\\d+)?\\s*[tg]b\\b))"
+    },
+    {
+      "name": "👤 账号2",
+      "type": "select",
+      "empty-fallback": "REJECT",
+      "proxies": [
+        "👤 账号3",
+        "🌐 主代理"
+      ],
+      "use": [
+        "sub1"
+      ],
+      "exclude-filter": "(?i)((Hong\\s*Kong|HongKong|香港|🇭🇰|(?:^|[^a-zA-Z])(HK|HKG|HKT|HKBN|PCCW)(?:$|[^a-zA-Z])|(?:^|[^a-zA-Z0-9])CN(?:$|[^a-zA-Z0-9])|深港|沪港|京港|广港|珠港|港台|深台|沪台|京台|广台|Macao|Macau|澳门|🇲🇴|大陆|回国|内地|(?:中国|China)(?:$|[\\s\\-_\\/|]*(?:大陆|内地|移动|联通|电信|BGP|专线|直连|节点|\\d+))|北京|上海|广州|深圳|杭州|东莞|佛山|珠海|厦门|福州|南京|苏州|成都|重庆|武汉|长沙|郑州|西安|天津|青岛|大连|沈阳|哈尔滨|昆明|南宁|海口|三亚|乌鲁木齐|拉萨|银川|兰州|西宁|呼和浩特|太原|石家庄|济南|合肥|南昌|贵阳|长春)|(住宅出口|到期|过期|剩余|流量|官网|套餐|群|失联|重置|网址|故障|维护|expire|traffic|reset|remaining|days?\\s*left|\\d+(\\.\\d+)?\\s*[tg]b\\b))"
+    },
+    {
+      "name": "👤 账号3",
+      "type": "select",
+      "empty-fallback": "REJECT",
+      "proxies": [
+        "👤 账号4",
+        "🌐 主代理"
+      ],
+      "use": [
+        "sub1"
+      ],
+      "exclude-filter": "(?i)((Hong\\s*Kong|HongKong|香港|🇭🇰|(?:^|[^a-zA-Z])(HK|HKG|HKT|HKBN|PCCW)(?:$|[^a-zA-Z])|(?:^|[^a-zA-Z0-9])CN(?:$|[^a-zA-Z0-9])|深港|沪港|京港|广港|珠港|港台|深台|沪台|京台|广台|Macao|Macau|澳门|🇲🇴|大陆|回国|内地|(?:中国|China)(?:$|[\\s\\-_\\/|]*(?:大陆|内地|移动|联通|电信|BGP|专线|直连|节点|\\d+))|北京|上海|广州|深圳|杭州|东莞|佛山|珠海|厦门|福州|南京|苏州|成都|重庆|武汉|长沙|郑州|西安|天津|青岛|大连|沈阳|哈尔滨|昆明|南宁|海口|三亚|乌鲁木齐|拉萨|银川|兰州|西宁|呼和浩特|太原|石家庄|济南|合肥|南昌|贵阳|长春)|(住宅出口|到期|过期|剩余|流量|官网|套餐|群|失联|重置|网址|故障|维护|expire|traffic|reset|remaining|days?\\s*left|\\d+(\\.\\d+)?\\s*[tg]b\\b))"
+    },
+    {
+      "name": "👤 账号4",
+      "type": "select",
+      "empty-fallback": "REJECT",
+      "proxies": [
+        "👤 账号5",
+        "🌐 主代理"
+      ],
+      "use": [
+        "sub1"
+      ],
+      "exclude-filter": "(?i)((Hong\\s*Kong|HongKong|香港|🇭🇰|(?:^|[^a-zA-Z])(HK|HKG|HKT|HKBN|PCCW)(?:$|[^a-zA-Z])|(?:^|[^a-zA-Z0-9])CN(?:$|[^a-zA-Z0-9])|深港|沪港|京港|广港|珠港|港台|深台|沪台|京台|广台|Macao|Macau|澳门|🇲🇴|大陆|回国|内地|(?:中国|China)(?:$|[\\s\\-_\\/|]*(?:大陆|内地|移动|联通|电信|BGP|专线|直连|节点|\\d+))|北京|上海|广州|深圳|杭州|东莞|佛山|珠海|厦门|福州|南京|苏州|成都|重庆|武汉|长沙|郑州|西安|天津|青岛|大连|沈阳|哈尔滨|昆明|南宁|海口|三亚|乌鲁木齐|拉萨|银川|兰州|西宁|呼和浩特|太原|石家庄|济南|合肥|南昌|贵阳|长春)|(住宅出口|到期|过期|剩余|流量|官网|套餐|群|失联|重置|网址|故障|维护|expire|traffic|reset|remaining|days?\\s*left|\\d+(\\.\\d+)?\\s*[tg]b\\b))"
+    },
+    {
+      "name": "👤 账号5",
+      "type": "select",
+      "empty-fallback": "REJECT",
+      "proxies": [
+        "🌐 主代理"
+      ],
+      "use": [
+        "sub1"
+      ],
+      "exclude-filter": "(?i)((Hong\\s*Kong|HongKong|香港|🇭🇰|(?:^|[^a-zA-Z])(HK|HKG|HKT|HKBN|PCCW)(?:$|[^a-zA-Z])|(?:^|[^a-zA-Z0-9])CN(?:$|[^a-zA-Z0-9])|深港|沪港|京港|广港|珠港|港台|深台|沪台|京台|广台|Macao|Macau|澳门|🇲🇴|大陆|回国|内地|(?:中国|China)(?:$|[\\s\\-_\\/|]*(?:大陆|内地|移动|联通|电信|BGP|专线|直连|节点|\\d+))|北京|上海|广州|深圳|杭州|东莞|佛山|珠海|厦门|福州|南京|苏州|成都|重庆|武汉|长沙|郑州|西安|天津|青岛|大连|沈阳|哈尔滨|昆明|南宁|海口|三亚|乌鲁木齐|拉萨|银川|兰州|西宁|呼和浩特|太原|石家庄|济南|合肥|南昌|贵阳|长春)|(住宅出口|到期|过期|剩余|流量|官网|套餐|群|失联|重置|网址|故障|维护|expire|traffic|reset|remaining|days?\\s*left|\\d+(\\.\\d+)?\\s*[tg]b\\b))"
     }
   ],
   "dns": {
@@ -707,6 +806,11 @@
     "AND,((NETWORK,UDP),(DST-PORT,443),(DOMAIN-SUFFIX,ipinfo.io)),REJECT",
     "AND,((NETWORK,UDP),(DST-PORT,443),(DOMAIN-SUFFIX,ping0.cc)),REJECT",
     "AND,((NETWORK,UDP),(DST-PORT,443),(DOMAIN-SUFFIX,net.coffee)),REJECT",
+    "IN-PORT,17891,👤 账号1",
+    "IN-PORT,17892,👤 账号2",
+    "IN-PORT,17893,👤 账号3",
+    "IN-PORT,17894,👤 账号4",
+    "IN-PORT,17895,👤 账号5",
     "AND,((OR,((IN-PORT,7895),(PROCESS-NAME-REGEX,(?i)^(com\\.docker\\.backend\\.exe|com\\.docker\\.backend|com\\.docker\\.build\\.exe|com\\.docker\\.dev-envs\\.exe|vpnkit\\.exe|vpnkit-bridge\\.exe|com\\.docker\\.vpnkit|dockerd|containerd|docker-proxy)$))),(DOMAIN-SUFFIX,claude.ai)),🌐 主代理",
     "AND,((OR,((IN-PORT,7895),(PROCESS-NAME-REGEX,(?i)^(com\\.docker\\.backend\\.exe|com\\.docker\\.backend|com\\.docker\\.build\\.exe|com\\.docker\\.dev-envs\\.exe|vpnkit\\.exe|vpnkit-bridge\\.exe|com\\.docker\\.vpnkit|dockerd|containerd|docker-proxy)$))),(DOMAIN-SUFFIX,claude.com)),🌐 主代理",
     "AND,((OR,((IN-PORT,7895),(PROCESS-NAME-REGEX,(?i)^(com\\.docker\\.backend\\.exe|com\\.docker\\.backend|com\\.docker\\.build\\.exe|com\\.docker\\.dev-envs\\.exe|vpnkit\\.exe|vpnkit-bridge\\.exe|com\\.docker\\.vpnkit|dockerd|containerd|docker-proxy)$))),(DOMAIN-SUFFIX,clau.de)),🌐 主代理",

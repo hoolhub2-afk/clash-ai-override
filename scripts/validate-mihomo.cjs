@@ -43,7 +43,17 @@ const scenarios = [
   { name: 'node-group-collision', input: () => ({ ...base(), proxies: base().proxies.concat([{ name: 'Docker-JP-SG-CA-KR', type: 'socks5', server: '192.0.2.30', port: 1080 }]) }) },
   { name: 'reserved-group-lockdown', options: { groups: { main: 'DIRECT' } }, blocked: true },
   { name: 'inherited-switches-lockdown', options: inheritedOptions(), blocked: true },
-  { name: 'inherited-docker-lockdown', options: Object.assign(Object.create({ docker: { port: 19081 } }), { processPolicies: [{ process: 'curl.exe', action: 'missing' }] }), blocked: true }
+  { name: 'inherited-docker-lockdown', options: Object.assign(Object.create({ docker: { port: 19081 } }), { processPolicies: [{ process: 'curl.exe', action: 'missing' }] }), blocked: true },
+  { name: 'accounts-disabled', options: { multiAccount: { enable: false } } },
+  { name: 'accounts-no-inheritance', options: { multiAccount: { inheritNext: false } } },
+  { name: 'accounts-provider-only', input: () => ({ 'mixed-port': 7890, 'proxy-providers': { sample: safeProvider() } }) },
+  { name: 'accounts-http', options: { multiAccount: { type: 'http', count: 2, startPort: 19091, groupNamePrefix: 'Profile ' } } },
+  { name: 'accounts-policy', options: { processPolicies: [{ process: 'curl.exe', action: '👤 账号2' }] } },
+  { name: 'accounts-bypass-lockdown', options: { multiAccount: { bypassRules: true } }, blocked: true },
+  { name: 'accounts-port-lockdown', options: { multiAccount: { startPort: 7895 } }, blocked: true },
+  { name: 'accounts-name-lockdown', input: () => ({ ...base(), listeners: [{ name: 'acc1', type: 'mixed', port: 19090 }] }), blocked: true },
+  { name: 'accounts-maximum', options: { multiAccount: { count: 64 } } },
+  { name: 'docker-custom-name', options: { groups: { docker: 'Docker Custom' } } }
 ];
 
 for (const scenario of scenarios) {

@@ -4,7 +4,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 const { test } = require('node:test');
 
-const source = fs.readFileSync(path.join(__dirname, '..', 'override.js'), 'utf8');
+const source = fs.readFileSync(process.env.OVERRIDE_SOURCE || path.join(__dirname, '..', 'override.js'), 'utf8');
 const mainGroup = '🌐 主代理';
 const homeGroup = '🏠住宅出口-勿选';
 
@@ -294,4 +294,91 @@ test('R4: own nested Docker port wins over the legacy port on failure', () => {
   const output = run(inputConfig(), { DOCKER_PORT: 19082, docker: { port: 19081 }, processPolicies: [{ process: 'curl.exe', action: 'missing' }] });
   assertLockdown(output);
   assert.equal(output.listeners[0].port, 19081);
+});
+
+test('accounts: five loopback ports use guarded IN-PORT rules and forward-only inheritance', () => {
+  const output = run();
+  for (let index = 1; index <= 5; index++) {
+    const listener = output.listeners.find(entry => entry.name === `acc${index}`);
+    assert.ok(listener);
+    assert.equal(listener.port, 17890 + index);
+    assert.equal(listener.listen, '127.0.0.1');
+    assert.equal(listener.proxy, undefined);
+    const group = output['proxy-groups'].find(entry => entry.name === `👤 账号${index}`);
+    assert.equal(group.proxies[0], index < 5 ? `👤 账号${index + 1}` : mainGroup);
+    assert.ok(!group.proxies.some(name => /^👤 账号/.test(name) && Number(name.replace('👤 账号', '')) <= index));
+    const routeIndex = output.rules.indexOf(`IN-PORT,${17890 + index},👤 账号${index}`);
+    assert.ok(routeIndex > output.rules.indexOf('IP-CIDR6,::/0,REJECT,no-resolve'));
+    assert.ok(routeIndex < output.rules.findIndex(rule => rule.startsWith('IN-PORT,7895,')));
+  }
+});
+
+test('accounts: pure provider groups keep inheritance targets and use together', () => {
+  const output = run({ 'proxy-providers': { sample: { type: 'inline', payload: [{ name: 'US Provider', type: 'socks5', server: '192.0.2.30', port: 1080 }] } } });
+  const group = output['proxy-groups'].find(entry => entry.name === '👤 账号1');
+  assert.ok(group);
+  assert.equal(group.proxies[0], '👤 账号2');
+  assert.deepEqual(Array.from(group.use), ['sample']);
+});
+
+test('accounts: disabling inheritance leaves independent node selections', () => {
+  const output = run(inputConfig(), { multiAccount: { inheritNext: false } });
+  const group = output['proxy-groups'].find(entry => entry.name === '👤 账号1');
+  assert.ok(group);
+  assert.deepEqual(Array.from(group.proxies), ['US West', 'REJECT']);
+});
+
+test('accounts: disabled feature generates no account groups, ports or rules', () => {
+  const output = run(inputConfig(), { multiAccount: { enable: false } });
+  assert.ok(!output.listeners.some(entry => /^acc\d+$/.test(entry.name)));
+  assert.ok(!output['proxy-groups'].some(entry => entry.name.startsWith('👤 账号')));
+});
+
+test('accounts: rule bypass is rejected instead of weakening security gates', () => {
+  assertLockdown(run(inputConfig(), { multiAccount: { bypassRules: true } }));
+});
+
+for (const patch of [{ count: 65 }, { count: 0 }, { startPort: 65534 }, { startPort: 7890 }, { startPort: 7895 }, { type: 'socks' }, { groupNamePrefix: 'bad,' }, { groupNamePrefix: 'bad`' }, { listenerNamePrefix: 'docker-in', count: 1 }]) {
+  test(`accounts: invalid configuration is rejected ${JSON.stringify(patch)}`, () => {
+    const config = inputConfig();
+    if (patch.listenerNamePrefix) config.listeners = [{ name: 'docker-in1', type: 'mixed', port: 19090 }];
+    assertLockdown(run(config, { multiAccount: patch }));
+  });
+}
+
+test('accounts: existing listeners are never silently replaced by matching account names', () => {
+  const config = { ...inputConfig(), listeners: [{ name: 'acc1', type: 'mixed', port: 19090 }] };
+  assertLockdown(run(config));
+});
+
+test('accounts: account names are reserved for static nodes and providers', () => {
+  const config = inputConfig();
+  config.proxies.push({ name: '👤 账号1', type: 'socks5', server: '192.0.2.30', port: 1080 });
+  config['proxy-providers'] = { sample: { type: 'inline', payload: config.proxies } };
+  const output = run(config);
+  assert.ok(!output.proxies.some(entry => entry.name === '👤 账号1'));
+  assert.ok(!output['proxy-providers'].sample.payload.some(entry => entry.name === '👤 账号1'));
+});
+
+test('accounts: process policies can target an account group', () => {
+  const output = run(inputConfig(), { processPolicies: [{ process: 'curl.exe', action: '👤 账号2' }] });
+  assert.ok(output.rules.includes('PROCESS-NAME,curl.exe,👤 账号2'));
+});
+
+test('accounts: HTTP listeners use custom ports and naming without UDP', () => {
+  const output = run(inputConfig(), { multiAccount: { count: 2, startPort: 19091, type: 'http', listenerNamePrefix: 'profile', groupNamePrefix: 'Profile ', groupNameSuffix: ' Exit' } });
+  const listener = output.listeners.find(entry => entry.name === 'profile1');
+  assert.ok(listener);
+  assert.equal(listener.port, 19091);
+  assert.equal(listener.type, 'http');
+  assert.equal(listener.udp, undefined);
+  assert.ok(output.rules.includes('IN-PORT,19091,Profile 1 Exit'));
+});
+
+test('accounts: lockdown retains safe account ports as guarded reject-only listeners', () => {
+  const output = run(inputConfig(), { processPolicies: [{ process: 'curl.exe', action: 'missing' }] });
+  assertLockdown(output);
+  for (let index = 1; index <= 5; index++) {
+    assert.ok(output.listeners.some(entry => entry.port === 17890 + index && entry.listen === '127.0.0.1' && !entry.proxy));
+  }
 });

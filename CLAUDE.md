@@ -4,7 +4,9 @@
 
 ## Current contract
 
-Clients call `main(config)`; tests can pass `options`. The v2.1.3 function builds on a copy and leaves the caller's object unchanged. Default `lockdown` catches build errors and returns a minimal rejection configuration; `throw` propagates the error. Explicitly disabled TUN stays disabled during lockdown.
+Clients call `main(config)`; tests can pass `options`. The v2.2.2 function builds on a copy and leaves the caller's object unchanged. Default `lockdown` catches build errors and returns a minimal rejection configuration; `throw` propagates the error. Explicitly disabled TUN stays disabled during lockdown.
+
+Multi-account listeners default to five loopback-only ports with guarded IN-PORT routing. Reject bypassRules=true and all existing listener name/port collisions. Group inheritance is forward-only; pure-provider groups retain both head proxies and use. Preserve valid account ports as reject-only listeners when later validation fails. Multi-account node choices are not proof of distinct public IPs or application isolation.
 
 Top-level tunnels are removed. Static and inline nodes share sanitization; every provider enforces type and reserved-name exclusions for subsequent kernel payload parsing. Treat generated group names as reserved across static and provider nodes. Resolve options through own properties at every level, including the failure wrapper.
 

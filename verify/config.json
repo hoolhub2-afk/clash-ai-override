@@ -104,6 +104,41 @@
       "port": 7895,
       "udp": true,
       "listen": "127.0.0.1"
+    },
+    {
+      "name": "acc1",
+      "type": "mixed",
+      "listen": "127.0.0.1",
+      "port": 17891,
+      "udp": true
+    },
+    {
+      "name": "acc2",
+      "type": "mixed",
+      "listen": "127.0.0.1",
+      "port": 17892,
+      "udp": true
+    },
+    {
+      "name": "acc3",
+      "type": "mixed",
+      "listen": "127.0.0.1",
+      "port": 17893,
+      "udp": true
+    },
+    {
+      "name": "acc4",
+      "type": "mixed",
+      "listen": "127.0.0.1",
+      "port": 17894,
+      "udp": true
+    },
+    {
+      "name": "acc5",
+      "type": "mixed",
+      "listen": "127.0.0.1",
+      "port": 17895,
+      "udp": true
     }
   ],
   "tun": {
@@ -147,6 +182,95 @@
         "🌐 主代理"
       ],
       "empty-fallback": "REJECT"
+    },
+    {
+      "name": "👤 账号1",
+      "type": "select",
+      "empty-fallback": "REJECT",
+      "proxies": [
+        "👤 账号2",
+        "🌐 主代理",
+        "US Los Angeles 01",
+        "US San Jose 02",
+        "CA Toronto 01",
+        "JP Osaka 02",
+        "JP Tokyo 01",
+        "KR Seoul 01",
+        "SG Lion 01",
+        "TR Istanbul 01",
+        "REJECT"
+      ]
+    },
+    {
+      "name": "👤 账号2",
+      "type": "select",
+      "empty-fallback": "REJECT",
+      "proxies": [
+        "👤 账号3",
+        "🌐 主代理",
+        "US Los Angeles 01",
+        "US San Jose 02",
+        "CA Toronto 01",
+        "JP Osaka 02",
+        "JP Tokyo 01",
+        "KR Seoul 01",
+        "SG Lion 01",
+        "TR Istanbul 01",
+        "REJECT"
+      ]
+    },
+    {
+      "name": "👤 账号3",
+      "type": "select",
+      "empty-fallback": "REJECT",
+      "proxies": [
+        "👤 账号4",
+        "🌐 主代理",
+        "US Los Angeles 01",
+        "US San Jose 02",
+        "CA Toronto 01",
+        "JP Osaka 02",
+        "JP Tokyo 01",
+        "KR Seoul 01",
+        "SG Lion 01",
+        "TR Istanbul 01",
+        "REJECT"
+      ]
+    },
+    {
+      "name": "👤 账号4",
+      "type": "select",
+      "empty-fallback": "REJECT",
+      "proxies": [
+        "👤 账号5",
+        "🌐 主代理",
+        "US Los Angeles 01",
+        "US San Jose 02",
+        "CA Toronto 01",
+        "JP Osaka 02",
+        "JP Tokyo 01",
+        "KR Seoul 01",
+        "SG Lion 01",
+        "TR Istanbul 01",
+        "REJECT"
+      ]
+    },
+    {
+      "name": "👤 账号5",
+      "type": "select",
+      "empty-fallback": "REJECT",
+      "proxies": [
+        "🌐 主代理",
+        "US Los Angeles 01",
+        "US San Jose 02",
+        "CA Toronto 01",
+        "JP Osaka 02",
+        "JP Tokyo 01",
+        "KR Seoul 01",
+        "SG Lion 01",
+        "TR Istanbul 01",
+        "REJECT"
+      ]
     }
   ],
   "dns": {
@@ -773,6 +897,11 @@
     "AND,((NETWORK,UDP),(DST-PORT,443),(DOMAIN-SUFFIX,ipinfo.io)),REJECT",
     "AND,((NETWORK,UDP),(DST-PORT,443),(DOMAIN-SUFFIX,ping0.cc)),REJECT",
     "AND,((NETWORK,UDP),(DST-PORT,443),(DOMAIN-SUFFIX,net.coffee)),REJECT",
+    "IN-PORT,17891,👤 账号1",
+    "IN-PORT,17892,👤 账号2",
+    "IN-PORT,17893,👤 账号3",
+    "IN-PORT,17894,👤 账号4",
+    "IN-PORT,17895,👤 账号5",
     "AND,((OR,((IN-PORT,7895),(PROCESS-NAME-REGEX,(?i)^(com\\.docker\\.backend\\.exe|com\\.docker\\.backend|com\\.docker\\.build\\.exe|com\\.docker\\.dev-envs\\.exe|vpnkit\\.exe|vpnkit-bridge\\.exe|com\\.docker\\.vpnkit|dockerd|containerd|docker-proxy)$))),(DOMAIN-SUFFIX,claude.ai)),🌐 主代理",
     "AND,((OR,((IN-PORT,7895),(PROCESS-NAME-REGEX,(?i)^(com\\.docker\\.backend\\.exe|com\\.docker\\.backend|com\\.docker\\.build\\.exe|com\\.docker\\.dev-envs\\.exe|vpnkit\\.exe|vpnkit-bridge\\.exe|com\\.docker\\.vpnkit|dockerd|containerd|docker-proxy)$))),(DOMAIN-SUFFIX,claude.com)),🌐 主代理",
     "AND,((OR,((IN-PORT,7895),(PROCESS-NAME-REGEX,(?i)^(com\\.docker\\.backend\\.exe|com\\.docker\\.backend|com\\.docker\\.build\\.exe|com\\.docker\\.dev-envs\\.exe|vpnkit\\.exe|vpnkit-bridge\\.exe|com\\.docker\\.vpnkit|dockerd|containerd|docker-proxy)$))),(DOMAIN-SUFFIX,clau.de)),🌐 主代理",

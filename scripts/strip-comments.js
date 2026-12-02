@@ -123,6 +123,9 @@ try {
   const FIXTURE_OPTIONS = [
     {},
     { GLOBAL_ALL: true },
+    { multiAccount: { enable: false } },
+    { multiAccount: { inheritNext: false, type: "http" } },
+    { multiAccount: { bypassRules: true } },
     { homeport: { enable: true, proxy: { server: "203.0.113.20", port: 1080 } } },
     { processPolicies: [{ process: "curl.exe", action: "MAIN" }] },
     { processPolicies: [{ process: "curl.exe", action: "missing" }] }
@@ -141,5 +144,5 @@ try {
 } finally {
   cleanup();
 }
-console.log("written: " + DST + " (" + Buffer.byteLength(stripped, "utf8") + " bytes, 2 fixtures × 5 modes 行为等价, 零注释幂等自检通过)");
+console.log("written: " + DST + " (" + Buffer.byteLength(stripped, "utf8") + " bytes, 2 fixtures × 8 modes 行为等价, 零注释幂等自检通过)");
 console.log("written: " + versionName + " (与 override.js 完全一致)");
